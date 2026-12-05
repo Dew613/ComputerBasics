@@ -1,0 +1,6 @@
+{
+  "name": "Laptop Companion",
+  "description": "An interactive virtual laptop simulator and accessible learning companion designed to help beginners and seniors feel comfortable using a Windows laptop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

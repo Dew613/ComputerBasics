@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--lc-canvas);
+  --color-surface: var(--lc-surface);
+  --color-surface-subtle: var(--lc-surface-subtle);
+  --color-ink: var(--lc-ink);
+  --color-ink-muted: var(--lc-ink-muted);
+  --color-accent: var(--lc-accent);
+  --color-accent-hover: var(--lc-accent-hover);
+  --color-accent-soft: var(--lc-accent-soft);
+  --color-accent-ink: var(--lc-accent-ink);
+  --color-line: var(--lc-line);
+  --color-line-strong: var(--lc-line-strong);
+}
+
+:root {
+  --lc-canvas: #f8faf8;
+  --lc-surface: #ffffff;
+  --lc-surface-subtle: #f1f5f2;
+  --lc-ink: #222b26;
+  --lc-ink-muted: #56655d;
+  --lc-accent: #35a76b;
+  --lc-accent-hover: #2c8f5a;
+  --lc-accent-soft: #e5f4ea;
+  --lc-accent-ink: #1b653d;
+  --lc-line: #dde5df;
+  --lc-line-strong: #c2cfc6;
+  --lc-focus: #267c4e;
+  --lc-shadow: 0 1px 2px rgba(24, 38, 30, 0.04), 0 4px 16px rgba(24, 38, 30, 0.03);
+  font-size: 16px;
+}
+
+.dark {
+  --lc-canvas: #171c19;
+  --lc-surface: #222a25;
+  --lc-surface-subtle: #1c231f;
+  --lc-ink: #eef3ef;
+  --lc-ink-muted: #9aa9a0;
+  --lc-accent: #45c982;
+  --lc-accent-hover: #5ad492;
+  --lc-accent-soft: #1d3629;
+  --lc-accent-ink: #8ce3b4;
+  --lc-line: #2f3a34;
+  --lc-line-strong: #425249;
+  --lc-focus: #5ad492;
+  --lc-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* High contrast mode */
+html[data-contrast="high"] {
+  --lc-canvas: #ffffff;
+  --lc-surface: #ffffff;
+  --lc-surface-subtle: #f2f4f2;
+  --lc-ink: #000000;
+  --lc-ink-muted: #1f2923;
+  --lc-accent: #0f6d3b;
+  --lc-accent-hover: #094f2a;
+  --lc-accent-soft: #d2f0de;
+  --lc-accent-ink: #073d20;
+  --lc-line: #1f2923;
+  --lc-line-strong: #000000;
+  --lc-focus: #000000;
+}
+
+html.dark[data-contrast="high"] {
+  --lc-canvas: #000000;
+  --lc-surface: #0b0e0c;
+  --lc-surface-subtle: #141916;
+  --lc-ink: #ffffff;
+  --lc-ink-muted: #e2ebe5;
+  --lc-accent: #5be89b;
+  --lc-accent-hover: #83f2b5;
+  --lc-accent-soft: #113824;
+  --lc-accent-ink: #b8f9d6;
+  --lc-line: #d4e0d8;
+  --lc-line-strong: #ffffff;
+  --lc-focus: #5be89b;
+}
+
+/* Text size scaling */
+html[data-text-size="standard"] {
+  font-size: 16px;
+}
+
+html[data-text-size="large"] {
+  font-size: 18px;
+}
+
+html[data-text-size="xl"] {
+  font-size: 20px;
+}
+
+/* Base typography & accessibility */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--lc-canvas);
+  color: var(--lc-ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+/* Focus indicators */
+*:focus-visible {
+  outline: 2px solid var(--lc-focus);
+  outline-offset: 2px;
+}
+
+html[data-focus="enhanced"] *:focus-visible {
+  outline: 3px solid var(--lc-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--lc-accent-soft);
+}
+
+/* Larger buttons option */
+html[data-buttons="large"] button,
+html[data-buttons="large"] a[role="button"] {
+  min-height: 46px;
+}
+
+/* More spacious layout option */
+html[data-spacing="spacious"] .lc-section-stack {
+  gap: 2.25rem;
+}
+
+html[data-spacing="spacious"] .lc-card-pad {
+  padding: 1.75rem;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Subtle single-elevation card utility */
+.lc-card {
+  background-color: var(--lc-surface);
+  border: 1px solid var(--lc-line);
+  box-shadow: var(--lc-shadow);
+}
+
+/* Gentle pointer animation for Show Me Where / Guided Practice */
+@keyframes lc-pointer-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.lc-pointer-bob {
+  animation: lc-pointer-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes lc-ring-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--lc-accent), 0 0 0 7px rgba(53, 167, 107, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--lc-accent), 0 0 0 11px rgba(53, 167, 107, 0.12);
+  }
+}
+
+.lc-target-ring {
+  animation: lc-ring-breathe 2s ease-in-out infinite;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lc-line-strong);
+  border-radius: 4px;
+}
